@@ -30,6 +30,12 @@ export default function DashboardPage() {
     <div className="space-y-8 animate-fade-in">
       <PageHeader title="工作台" subtitle={`欢迎回来，${displayName}`} icon={LayoutDashboard} />
 
+      {import.meta.env.VITE_DEMO_MODE === 'true' && (
+        <div className="rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
+          当前为只读演示模式，页面使用虚构数据，不连接真实用户或医疗记录。
+        </div>
+      )}
+
       <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] shadow-2xl shadow-brand-500/10">
         <div className="relative aspect-[21/9] w-full overflow-hidden bg-brand-900/30 md:aspect-[21/8]">
           <img

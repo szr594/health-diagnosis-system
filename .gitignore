@@ -31,6 +31,8 @@ ai-service/data/
 # Node
 node_modules/
 dist/
+frontend/test-results/
+frontend/playwright-report/
 
 # 数据库文件
 *.db
