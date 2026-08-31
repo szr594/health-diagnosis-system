@@ -39,7 +39,7 @@ export default function DashboardPage() {
       <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] shadow-2xl shadow-brand-500/10">
         <div className="relative aspect-[21/9] w-full overflow-hidden bg-brand-900/30 md:aspect-[21/8]">
           <img
-            src="/hero-banner.jpg"
+            src={`${import.meta.env.BASE_URL}hero-banner.jpg`}
             alt="大健康智能问诊平台"
             className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
           />

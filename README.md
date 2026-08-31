@@ -29,7 +29,7 @@
 | FastAPI AI 服务 | 已实现 | RAG 检索、结构化输出、流式输出与失败兜底 |
 | 容器化部署 | 已实现 | Nginx、前端、后端、AI、MySQL、Redis、ChromaDB |
 | 自动化测试与 CI | 持续完善 | 覆盖关键权限、模型解析、前端组件和页面冒烟流程 |
-| 公开线上演示 | 尚未提供 | 需要云主机、域名、HTTPS 和独立的大模型密钥 |
+| 公开线上演示 | 待启用 | 已提供 GitHub Pages 只读前端演示工作流；完整服务仍需云资源和独立的大模型密钥 |
 | 真实业务试点 | 尚未进行 | 只允许使用模拟或充分脱敏的数据 |
 
 ## 系统架构
@@ -60,6 +60,9 @@ Nginx / React ── /api ──▶ Spring Boot
 | ![登录页面](docs/images/login.png) | ![只读演示工作台](docs/images/dashboard-demo.png) |
 
 ![AI 预问诊页面](docs/images/consultation-demo.png)
+
+- [页面操作演示视频（WebM）](docs/demo.webm)
+- 合并到 `main` 并在仓库设置中启用 GitHub Pages 后，只读前端演示将发布到 `https://szr594.github.io/health-diagnosis-system/`。该演示只展示虚构数据，不连接真实后端。
 
 ## 技术栈
 
