@@ -1,0 +1,30 @@
+name: Bug report
+description: 报告可以复现的软件问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    attributes:
+      label: 问题描述
+      description: 请说明实际行为和期望行为，禁止粘贴密钥或真实患者数据。
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 复现步骤
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: 版本或 Commit
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 已脱敏日志或截图
+  - type: checkboxes
+    attributes:
+      label: 数据确认
+      options:
+        - label: 我确认内容不包含密钥或可识别的个人健康信息
+          required: true

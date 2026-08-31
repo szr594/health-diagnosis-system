@@ -18,7 +18,7 @@ public class RegisterDTO {
 
     /** 密码 */
     @NotBlank(message = "密码不能为空")
-    @Size(min = 6, max = 32, message = "密码长度需在 6~32 个字符之间")
+    @Size(min = 8, max = 72, message = "密码长度需在 8~72 个字符之间")
     private String password;
 
     /** 昵称 */

@@ -41,15 +41,13 @@ public class AppointmentController {
         Integer role = UserContext.getRole();
         Long currentUserId = UserContext.getUserId();
 
-        if (role != null && role == 0) {
-            patientId = currentUserId;
-        }
-        return Result.success(appointmentService.pageList(patientId, doctorId, status, pageNum, pageSize));
+        return Result.success(appointmentService.pageList(
+                currentUserId, role, patientId, doctorId, status, pageNum, pageSize));
     }
 
     @GetMapping("/detail/{id}")
     public Result<Appointment> detail(@PathVariable Long id) {
-        return Result.success(appointmentService.detail(id));
+        return Result.success(appointmentService.detail(id, UserContext.getUserId(), UserContext.getRole()));
     }
 
     @PostMapping("/confirm/{id}")

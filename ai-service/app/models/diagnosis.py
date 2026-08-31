@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import List, Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -12,7 +12,7 @@ class DiagnosisRequest(BaseModel):
         None, max_length=50, description="症状持续时间，如：约一周"
     )
     age: Optional[int] = Field(None, ge=0, le=130, description="年龄")
-    gender: Optional[str] = Field(
+    gender: Optional[Literal["male", "female", "unknown"]] = Field(
         None, description="性别：male / female / unknown"
     )
     medical_history: Optional[str] = Field(
@@ -35,9 +35,11 @@ class DiagnosisRequest(BaseModel):
 
 class DiagnosisResult(BaseModel):
 
-    risk_level: str = Field(..., description="风险等级：low低 / mid中 / high高")
+    risk_level: Literal["low", "mid", "high"] = Field(
+        ..., description="风险等级：low低 / mid中 / high高"
+    )
     possible_diseases: List[str] = Field(
-        ..., description="疑似疾病方向列表（2~4 个可能性）"
+        ..., min_length=1, max_length=4, description="疑似疾病方向列表（1~4 个可能性）"
     )
     suggested_department: str = Field(..., description="建议就诊科室")
     advice: str = Field(..., description="综合问诊建议（分条可执行）")

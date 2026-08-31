@@ -20,6 +20,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (import.meta.env.VITE_DEMO_MODE === 'true') {
+      const demoUser: User = {
+        id: 0,
+        username: 'demo',
+        nickname: '演示用户',
+        gender: 0,
+        role: 0,
+        status: 1,
+      };
+      setToken('local-read-only-demo');
+      setUser(demoUser);
+      setLoading(false);
+      return;
+    }
     const savedToken = localStorage.getItem('token');
     const savedUser = localStorage.getItem('user');
     if (savedToken && savedUser) {

@@ -2,7 +2,6 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import diagnosis, knowledge
 from app.core.config import get_settings
@@ -33,14 +32,6 @@ app = FastAPI(
     version=settings.version,
     description="大健康行业智能问诊系统 AI 服务（RAG + 思维链推理）",
     lifespan=lifespan,
-)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
 )
 
 app.include_router(diagnosis.router)

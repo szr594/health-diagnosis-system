@@ -117,18 +117,7 @@ CREATE TABLE `chat_history` (
 -- 6. 种子数据
 -- =============================================================================
 
--- 6.1 用户（密码均为 123456，BCrypt 加密）
---     admin / 123456（管理员），patient1 / 123456（患者）
-INSERT INTO `t_user`
-  (`username`, `password`, `nickname`, `real_name`, `phone`, `gender`, `age`,
-   `height`, `weight`, `allergy_history`, `medical_history`, `role`, `status`)
-VALUES
-  ('admin', '$2a$10$jIXhuHI39rPZIoVl.eUs8OMR1myvr2x5dPtDiFLluCxKeViaUT7vi',
-   '系统管理员', '张三', '13800000000', 1, 30, 175.0, 68.0, '无', '无', 2, 1),
-  ('patient1', '$2a$10$jIXhuHI39rPZIoVl.eUs8OMR1myvr2x5dPtDiFLluCxKeViaUT7vi',
-   '健康小张', '张女士', '13900000000', 2, 28, 162.0, 52.0, '青霉素', '轻度贫血', 0, 1);
-
--- 6.2 示例健康知识文档（向量化后用于 RAG 检索）
+-- 6.1 示例健康知识文档（仅使用公开科普内容，不包含真实患者数据）
 INSERT INTO `health_knowledge` (`title`, `category`, `content`, `source`, `status`) VALUES
 ('高血压的常见症状与日常管理', '心血管',
  '高血压早期常无明显症状，部分患者会出现头痛、头晕、颈项板紧、疲劳、心悸等表现。长期高血压可损伤心、脑、肾等重要器官。日常管理建议：1) 定期测量血压并记录；2) 低盐饮食，每日食盐摄入不超过5克；3) 适量运动，每周至少150分钟中等强度有氧运动；4) 戒烟限酒，控制体重；5) 遵医嘱规律服药，不可自行停药或减量。收缩压≥140mmHg或舒张压≥90mmHg时应及时就医。',
@@ -148,16 +137,6 @@ INSERT INTO `health_knowledge` (`title`, `category`, `content`, `source`, `statu
 ('失眠的表现与改善建议', '精神心理',
  '失眠指入睡困难、睡眠维持困难或早醒，每周发生3次以上并影响日间功能。改善建议：1) 固定作息时间，规律起床；2) 睡前一小时避免使用手机等电子设备；3) 避免咖啡因、尼古丁与酒精的晚间摄入；4) 创造安静、黑暗、凉爽的睡眠环境；5) 白天适度运动但避免睡前剧烈运动；6) 若持续超过一个月或伴明显焦虑抑郁情绪，建议精神心理科或睡眠门诊就诊。',
  '医学常识科普', 1);
-
--- 6.3 示例问诊记录（演示数据）
-INSERT INTO `consultation_record`
-  (`user_id`, `symptom_description`, `symptom_duration`, `chief_complaint`,
-   `ai_advice`, `risk_level`, `possible_diseases`, `suggested_department`, `status`)
-VALUES
-  (2, '最近一周头晕头痛，测量血压偏高约150/95，睡眠不太好', '约一周',
-   '头晕头痛伴血压偏高',
-   '根据您的症状描述，近期血压明显偏高（150/95mmHg），结合头晕、头痛表现，提示可能存在高血压。建议尽快至心血管内科就诊，完善诊室血压复测及必要的检查。就诊前请每日早、晚各测量一次血压并记录。',
-   'mid', '高血压', '心血管内科', 1);
 
 -- =============================================================================
 -- 7. 科室表
@@ -263,29 +242,5 @@ INSERT INTO `t_department` (`name`, `code`, `description`, `location`, `sort_ord
 ('神经内科', 'NEURO', '诊治头痛、头晕、脑血管病、癫痫、帕金森等神经系统疾病', '门诊楼5楼A区', 5, 1),
 ('精神心理科', 'PSYCH', '诊治失眠、焦虑、抑郁、强迫症等精神心理疾病', '门诊楼5楼B区', 6, 1);
 
--- 11.2 医生用户（密码 123456）
-INSERT INTO `t_user`
-  (`username`, `password`, `nickname`, `real_name`, `phone`, `gender`, `age`,
-   `height`, `weight`, `allergy_history`, `medical_history`, `role`, `status`)
-VALUES
-  ('doctor1', '$2a$10$jIXhuHI39rPZIoVl.eUs8OMR1myvr2x5dPtDiFLluCxKeViaUT7vi',
-   '李医生', '李明', '13700000001', 1, 45, 178.0, 75.0, '无', '无', 1, 1),
-  ('doctor2', '$2a$10$jIXhuHI39rPZIoVl.eUs8OMR1myvr2x5dPtDiFLluCxKeViaUT7vi',
-   '王医生', '王芳', '13700000002', 2, 38, 165.0, 58.0, '无', '无', 1, 1),
-  ('doctor3', '$2a$10$jIXhuHI39rPZIoVl.eUs8OMR1myvr2x5dPtDiFLluCxKeViaUT7vi',
-   '赵医生', '赵强', '13700000003', 1, 50, 172.0, 70.0, '无', '无', 1, 1);
-
--- 11.3 医生信息（关联 user_id = 3,4,5）
-INSERT INTO `t_doctor`
-  (`user_id`, `department_id`, `title`, `specialty`, `description`, `consultation_fee`, `max_daily_appointments`, `status`)
-VALUES
-  (3, 1, '主任医师', '高血压、冠心病、心律失常', '从事心血管内科临床工作20年，擅长复杂心血管疾病的诊断与治疗。', 50.00, 15, 1),
-  (4, 4, '副主任医师', '糖尿病、甲状腺疾病、肥胖症', '内分泌科资深专家，对糖尿病综合管理有丰富经验。', 35.00, 20, 1),
-  (5, 2, '主治医师', '哮喘、慢阻肺、肺部感染', '呼吸内科骨干医师，擅长呼吸系统感染性疾病的诊治。', 25.00, 25, 1);
-
--- 11.4 示例预约
-INSERT INTO `t_appointment`
-  (`appointment_no`, `patient_id`, `doctor_id`, `department_id`, `appointment_date`, `time_slot`, `reason`, `status`)
-VALUES
-  ('AP20260811001', 2, 1, 1, '2026-08-12', '上午', '头晕头痛，血压偏高', 1),
-  ('AP20260811002', 2, 2, 4, '2026-08-13', '下午', '口渴多饮，疑似血糖偏高', 0);
+-- 管理员通过 BOOTSTRAP_ADMIN_USERNAME / BOOTSTRAP_ADMIN_PASSWORD 首次创建。
+-- 医生、患者、预约和病历不再写入固定默认账号或演示记录。

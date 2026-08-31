@@ -129,7 +129,7 @@ export default function LoginPage() {
           </div>
 
           <p className="mt-4 text-center text-xs text-white/25">
-            登录即表示您同意平台的用户协议与隐私政策
+            技术演示，不用于真实诊疗 · 请勿输入可识别的个人健康信息
           </p>
         </div>
       </div>

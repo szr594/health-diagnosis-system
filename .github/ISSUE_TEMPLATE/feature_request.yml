@@ -1,0 +1,23 @@
+name: Feature request
+description: 提议一个可验证的改进
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    attributes:
+      label: 使用场景
+      description: 谁在什么情况下遇到了什么问题？
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 验收标准
+      description: 用可测试的条目描述完成条件。
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 风险与数据边界
+      description: 是否涉及权限、隐私、医疗安全或外部费用？
+    validations:
+      required: true

@@ -2,6 +2,7 @@ package com.health.diagnosis.service.impl;
 
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.health.diagnosis.common.BizException;
 import com.health.diagnosis.entity.DiagnosisSession;
 import com.health.diagnosis.mapper.DiagnosisSessionMapper;
 import com.health.diagnosis.service.DiagnosisSessionService;
@@ -29,6 +30,9 @@ public class DiagnosisSessionServiceImpl implements DiagnosisSessionService {
                     Wrappers.<DiagnosisSession>lambdaQuery()
                             .eq(DiagnosisSession::getSessionKey, sessionKey));
             if (existing != null) {
+                if (!existing.getUserId().equals(userId)) {
+                    throw new BizException(404, "问诊会话不存在");
+                }
                 log.info("复用已有会话: sessionKey={}, id={}", sessionKey, existing.getId());
                 return existing;
             }

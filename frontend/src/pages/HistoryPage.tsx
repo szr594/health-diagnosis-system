@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { History, Trash2, Clock, Eye, Filter, X, FileText, Stethoscope } from 'lucide-react';
 import { consultationApi } from '../services/api';
@@ -32,7 +32,7 @@ export default function HistoryPage() {
   const [riskFilter, setRiskFilter] = useState('');
   const [dateFilter, setDateFilter] = useState('');
 
-  const fetchData = async (pn: number) => {
+  const fetchData = useCallback(async (pn: number) => {
     setLoading(true);
     try {
       const r = await consultationApi.list(pn, 10);
@@ -44,9 +44,9 @@ export default function HistoryPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [showToast]);
 
-  useEffect(() => { fetchData(pageNum); }, [pageNum]);
+  useEffect(() => { fetchData(pageNum); }, [fetchData, pageNum]);
 
   const handleDelete = async (rid: number) => {
     try {

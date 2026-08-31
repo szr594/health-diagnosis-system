@@ -4,6 +4,7 @@ import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.jwt.JWT;
 import cn.hutool.jwt.JWTUtil;
+import cn.hutool.jwt.JWTValidator;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -36,7 +37,12 @@ public class JwtUtil {
 
     public boolean verify(String token) {
         try {
-            return JWTUtil.verify(token, secret.getBytes(StandardCharsets.UTF_8));
+            boolean signatureValid = JWTUtil.verify(token, secret.getBytes(StandardCharsets.UTF_8));
+            if (!signatureValid) {
+                return false;
+            }
+            JWTValidator.of(token).validateDate(DateUtil.date());
+            return true;
         } catch (Exception e) {
             log.debug("JWT 校验失败: {}", e.getMessage());
             return false;

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BookOpen, Search, ChevronRight, Clock, Tag, X, FileText } from 'lucide-react';
 import { knowledgeApi } from '../services/api';
 import { useToast } from '../components/ui/Toast';
@@ -30,7 +30,7 @@ export default function KnowledgePage() {
   const [category, setCategory] = useState('全部');
   const [loading, setLoading] = useState(true);
 
-  const fetchData = async (kw?: string, pn = 1) => {
+  const fetchData = useCallback(async (kw?: string, pn = 1) => {
     setLoading(true);
     try {
       const r = await knowledgeApi.list(kw || undefined, pn, 10);
@@ -42,14 +42,13 @@ export default function KnowledgePage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [showToast]);
 
-  useEffect(() => { fetchData(keyword, pageNum); }, [pageNum]);
+  useEffect(() => { fetchData(keyword, pageNum); }, [fetchData, keyword, pageNum]);
 
   const handleSearch = () => {
     setKeyword(searchInput);
     setPageNum(1);
-    fetchData(searchInput, 1);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
