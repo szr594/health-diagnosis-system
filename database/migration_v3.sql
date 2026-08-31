@@ -109,29 +109,5 @@ INSERT INTO `t_department` (`name`, `code`, `description`, `location`, `sort_ord
 ('神经内科', 'NEURO', '诊治头痛、头晕、脑血管病、癫痫、帕金森等神经系统疾病', '门诊楼5楼A区', 5, 1),
 ('精神心理科', 'PSYCH', '诊治失眠、焦虑、抑郁、强迫症等精神心理疾病', '门诊楼5楼B区', 6, 1);
 
--- 5.2 医生用户（密码 123456）—— 先在 t_user 注册医生角色用户
-INSERT INTO `t_user`
-  (`username`, `password`, `nickname`, `real_name`, `phone`, `gender`, `age`,
-   `height`, `weight`, `allergy_history`, `medical_history`, `role`, `status`)
-VALUES
-  ('doctor1', '$2a$10$jIXhuHI39rPZIoVl.eUs8OMR1myvr2x5dPtDiFLluCxKeViaUT7vi',
-   '李医生', '李明', '13700000001', 1, 45, 178.0, 75.0, '无', '无', 1, 1),
-  ('doctor2', '$2a$10$jIXhuHI39rPZIoVl.eUs8OMR1myvr2x5dPtDiFLluCxKeViaUT7vi',
-   '王医生', '王芳', '13700000002', 2, 38, 165.0, 58.0, '无', '无', 1, 1),
-  ('doctor3', '$2a$10$jIXhuHI39rPZIoVl.eUs8OMR1myvr2x5dPtDiFLluCxKeViaUT7vi',
-   '赵医生', '赵强', '13700000003', 1, 50, 172.0, 70.0, '无', '无', 1, 1);
-
--- 5.3 医生信息（关联 user_id = 3,4,5 → doctor1, doctor2, doctor3）
-INSERT INTO `t_doctor`
-  (`user_id`, `department_id`, `title`, `specialty`, `description`, `consultation_fee`, `max_daily_appointments`, `status`)
-VALUES
-  (3, 1, '主任医师', '高血压、冠心病、心律失常', '从事心血管内科临床工作20年，擅长复杂心血管疾病的诊断与治疗。', 50.00, 15, 1),
-  (4, 4, '副主任医师', '糖尿病、甲状腺疾病、肥胖症', '内分泌科资深专家，对糖尿病综合管理有丰富经验。', 35.00, 20, 1),
-  (5, 2, '主治医师', '哮喘、慢阻肺、肺部感染', '呼吸内科骨干医师，擅长呼吸系统感染性疾病的诊治。', 25.00, 25, 1);
-
--- 5.4 示例预约
-INSERT INTO `t_appointment`
-  (`appointment_no`, `patient_id`, `doctor_id`, `department_id`, `appointment_date`, `time_slot`, `reason`, `status`)
-VALUES
-  ('AP20260811001', 2, 1, 1, '2026-08-12', '上午', '头晕头痛，血压偏高', 1),
-  ('AP20260811002', 2, 2, 4, '2026-08-13', '下午', '口渴多饮，疑似血糖偏高', 0);
+-- 不在迁移脚本中创建默认用户、医生或预约。
+-- 管理员必须通过 BOOTSTRAP_ADMIN_* 环境变量显式创建；其他账号通过受控流程创建。
