@@ -117,6 +117,8 @@ public class ConsultationServiceImpl implements ConsultationService {
         if (session == null) {
             log.warn("前端 sessionKey={} 无效，创建新会话", request.getSessionId());
             session = sessionService.getOrCreate(null, userId);
+        } else if (!session.getUserId().equals(userId)) {
+            throw new BizException(404, "问诊会话不存在");
         }
 
         String historyText = chatHistoryService.buildHistoryText(session.getId(), MAX_HISTORY_MESSAGES);

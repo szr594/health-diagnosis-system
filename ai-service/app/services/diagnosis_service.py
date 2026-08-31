@@ -1,12 +1,11 @@
-import json
 import logging
-import re
 
 from langchain_core.prompts import ChatPromptTemplate
 
 from app.core import chain as chain_builder
 from app.core.config import get_settings
 from app.core.llm import get_llm
+from app.core.parsing import extract_json_object
 from app.core.prompt import (
     MULTI_TURN_HUMAN_TEMPLATE,
     MULTI_TURN_SYSTEM_PROMPT,
@@ -39,13 +38,8 @@ def _is_multi_turn(req: DiagnosisRequest) -> bool:
 
 
 def _extract_json(text: str) -> dict:
-    cleaned = text.strip()
-    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
-    cleaned = re.sub(r"\s*```$", "", cleaned)
-    start, end = cleaned.find("{"), cleaned.rfind("}")
-    if start == -1 or end == -1 or end <= start:
-        raise ValueError("输出中未找到合法 JSON 对象")
-    return json.loads(cleaned[start:end + 1])
+    """Backward-compatible wrapper used by the existing smoke test."""
+    return extract_json_object(text)
 
 
 def _fallback_result(req: DiagnosisRequest) -> DiagnosisResult:

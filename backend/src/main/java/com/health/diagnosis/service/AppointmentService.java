@@ -17,9 +17,11 @@ public interface AppointmentService {
     /**
      * 分页查询预约列表（患者视角 / 医生视角 / 管理员视角）。
      */
-    PageResult<Appointment> pageList(Long patientId, Long doctorId, Integer status, long pageNum, long pageSize);
+    PageResult<Appointment> pageList(Long currentUserId, Integer currentRole,
+                                     Long patientId, Long doctorId, Integer status,
+                                     long pageNum, long pageSize);
 
-    Appointment detail(Long id);
+    Appointment detail(Long id, Long currentUserId, Integer currentRole);
 
     /**
      * 确认预约（医生操作）。

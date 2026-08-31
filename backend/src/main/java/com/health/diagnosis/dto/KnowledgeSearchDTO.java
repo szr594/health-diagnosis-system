@@ -3,6 +3,7 @@ package com.health.diagnosis.dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 /**
@@ -13,6 +14,7 @@ public class KnowledgeSearchDTO {
 
     /** 检索问题 */
     @NotBlank(message = "检索关键词不能为空")
+    @Size(max = 500, message = "检索关键词不能超过 500 字")
     private String query;
 
     /** 返回条数 */

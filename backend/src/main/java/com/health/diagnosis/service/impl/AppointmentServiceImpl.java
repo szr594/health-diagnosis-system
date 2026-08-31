@@ -3,6 +3,7 @@ package com.health.diagnosis.service.impl;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.health.diagnosis.common.BizException;
 import com.health.diagnosis.common.PageResult;
+import com.health.diagnosis.common.RoleType;
 import com.health.diagnosis.dto.AppointmentDTO;
 import com.health.diagnosis.entity.Appointment;
 import com.health.diagnosis.entity.Doctor;
@@ -63,17 +64,40 @@ public class AppointmentServiceImpl implements AppointmentService {
     }
 
     @Override
-    public PageResult<Appointment> pageList(Long patientId, Long doctorId, Integer status, long pageNum, long pageSize) {
+    public PageResult<Appointment> pageList(Long currentUserId, Integer currentRole,
+                                            Long patientId, Long doctorId, Integer status,
+                                            long pageNum, long pageSize) {
+        RoleType role = RoleType.fromCode(currentRole);
+        if (role == RoleType.PATIENT) {
+            patientId = currentUserId;
+            doctorId = null;
+        } else if (role == RoleType.DOCTOR) {
+            Doctor currentDoctor = doctorMapper.selectByUserId(currentUserId);
+            doctorId = currentDoctor == null ? -1L : currentDoctor.getId();
+            patientId = null;
+        }
+        pageSize = Math.min(Math.max(pageSize, 1), 100);
+        pageNum = Math.max(pageNum, 1);
         Page<Appointment> page = new Page<>(pageNum, pageSize);
         var result = appointmentMapper.selectAppointmentPage(page, patientId, doctorId, status);
         return PageResult.of(result.getRecords(), result.getTotal(), pageNum, pageSize);
     }
 
     @Override
-    public Appointment detail(Long id) {
+    public Appointment detail(Long id, Long currentUserId, Integer currentRole) {
         Appointment appointment = appointmentMapper.selectAppointmentDetail(id);
         if (appointment == null) {
             throw new BizException(404, "预约记录不存在");
+        }
+        RoleType role = RoleType.fromCode(currentRole);
+        if (role == RoleType.PATIENT && !appointment.getPatientId().equals(currentUserId)) {
+            throw new BizException(404, "预约记录不存在");
+        }
+        if (role == RoleType.DOCTOR) {
+            Doctor doctor = doctorMapper.selectByUserId(currentUserId);
+            if (doctor == null || !doctor.getId().equals(appointment.getDoctorId())) {
+                throw new BizException(404, "预约记录不存在");
+            }
         }
         return appointment;
     }
